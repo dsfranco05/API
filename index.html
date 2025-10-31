@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Consumer - Clima y Finanzas</title>
+
+    <!-- Fuente moderna desde Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🌤️ Consumidor de APIs Públicas</h1>
+        
+        <div class="cards-wrapper">
+            <!-- Card de Clima -->
+            <div class="card">
+                <h2 class="card-title">🌦️ Consultar Clima</h2>
+                
+                <div class="input-group">
+                    <label for="city">Ciudad:</label>
+                    <input type="text" id="city" placeholder="Ej: Bogotá, Londres, Tokyo" value="Bogotá">
+                </div>
+                
+                <button onclick="getWeather()">Consultar Clima</button>
+                <div id="weatherResult" class="result"></div>
+            </div>
+
+            <!-- Card de Finanzas -->
+            <div class="card">
+                <h2 class="card-title">💱 Consultar Tasa de Cambio</h2>
+                
+                <div class="input-group">
+                    <label for="fromCurrency">Desde:</label>
+                    <select id="fromCurrency">
+                        <option value="USD">USD - Dólar Estadounidense</option>
+                        <option value="EUR">EUR - Euro</option>
+                        <option value="GBP">GBP - Libra Esterlina</option>
+                        <option value="COP">COP - Peso Colombiano</option>
+                        <option value="MXN">MXN - Peso Mexicano</option>
+                        <option value="JPY">JPY - Yen Japonés</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="toCurrency">Hacia:</label>
+                    <select id="toCurrency">
+                        <option value="COP">COP - Peso Colombiano</option>
+                        <option value="USD">USD - Dólar Estadounidense</option>
+                        <option value="EUR">EUR - Euro</option>
+                        <option value="GBP">GBP - Libra Esterlina</option>
+                        <option value="MXN">MXN - Peso Mexicano</option>
+                        <option value="JPY">JPY - Yen Japonés</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="amount">Cantidad:</label>
+                    <input type="number" id="amount" placeholder="Ej: 100" value="1" min="0" step="0.01">
+                </div>
+                
+                <button onclick="getExchangeRate()">Consultar Tasa</button>
+                <div id="exchangeResult" class="result"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script principal -->
+    <script src="script.js"></script>
+</body>
+</html>
